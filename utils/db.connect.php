@@ -1,20 +1,18 @@
 <?php
-
-$host = 'localhost';
-$database = 'hospitale2n';
-$username = 'root';
-$password = '';
+$host   = 'localhost';
+$dbname = 'hopital2n';
+$user   = 'root';
+$pass   = '';
 
 try {
-    $db = new PDO(
-        "mysql:host=$host;dbname=$database;charset=utf8mb4",
-        $username,
-        $password,
+    $pdo = new PDO(
+        "mysql:host=$host;dbname=$dbname;charset=utf8mb4",
+        $user, $pass,
         [
-            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION
+            PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
         ]
     );
-} catch (PDOException $error) {
-    error_log($error->getMessage());
-    exit('Impossible de se connecter à la base de données.');
+} catch (PDOException $e) {
+    die('Erreur de connexion : ' . $e->getMessage());
 }
