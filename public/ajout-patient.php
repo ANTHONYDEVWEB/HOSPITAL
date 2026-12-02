@@ -18,24 +18,24 @@ require __DIR__ . '/includes/header.php';
 
   <form action="../process/ajout-patient.php" method="post" class="card space-y-4">
     <div>
-      <label class="label">Nom *</label>
-      <input type="text" name="lastname" class="input" required>
+      <label for="lastname" class="label">Nom *</label>
+      <input id="lastname" type="text" name="lastname" class="input" required>
     </div>
     <div>
-      <label class="label">Prénom *</label>
-      <input type="text" name="firstname" class="input" required>
+      <label for="firstname" class="label">Prénom *</label>
+      <input id="firstname" type="text" name="firstname" class="input" required>
     </div>
     <div>
-      <label class="label">Date de naissance *</label>
-      <input type="date" name="birthdate" class="input" required>
+      <label for="birthdate" class="label">Date de naissance *</label>
+      <input id="birthdate" type="date" name="birthdate" class="input" required>
     </div>
     <div>
-      <label class="label">Téléphone</label>
-      <input type="tel" name="phone" class="input">
+      <label for="phone" class="label">Téléphone</label>
+      <input id="phone" type="tel" name="phone" class="input">
     </div>
     <div>
-      <label class="label">Email *</label>
-      <input type="email" name="mail" class="input" required>
+      <label for="mail" class="label">Email *</label>
+      <input id="mail" type="email" name="mail" class="input" required>
     </div>
 
     <button type="submit" class="btn-primary w-full">Enregistrer</button>

@@ -17,11 +17,11 @@ $title = $title ?? 'Hospital';
         <span class="w-8 h-8 rounded-lg bg-teal-700 text-white grid place-items-center text-base">+</span>
         Hospital
       </a>
-      <nav class="flex items-center gap-1">
-        <a href="index.php" class="nav-link">Accueil</a>
-        <a href="liste-patients.php" class="nav-link">Patients</a>
-        <a href="liste-rendez-vous.php" class="nav-link">Rendez-vous</a>
-      </nav>
+     <nav class="flex items-center gap-1">
+  <a href="index.php" class="nav-link">Accueil</a>
+  <a href="liste-patients.php" class="nav-link">Patients</a>
+  <a href="liste-rendezvous.php" class="nav-link">Rendez-vous</a>
+</nav>
     </div>
   </header>
 

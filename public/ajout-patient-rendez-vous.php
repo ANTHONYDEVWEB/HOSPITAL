@@ -24,7 +24,7 @@ require __DIR__ . '/includes/header.php';
       <input type="text" name="firstname" class="input" required>
     </div>
     <div>
-      <label class="label">Date de naissance</label>
+      <label class="label">Date de naissance *</label>
       <input type="date" name="birthdate" class="input">
     </div>
     <div>
@@ -32,7 +32,7 @@ require __DIR__ . '/includes/header.php';
       <input type="tel" name="phone" class="input">
     </div>
     <div>
-      <label class="label">Email</label>
+      <label class="label">Email *</label>
       <input type="email" name="mail" class="input">
     </div>
 

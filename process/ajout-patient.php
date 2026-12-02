@@ -1,16 +1,15 @@
 <?php
-require __DIR__ . '/../utils/db.connect.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: ../public/ajout-patient.php');
     exit;
 }
 
-$lastname  = trim($_POST['lastname'] ?? '');
-$firstname = trim($_POST['firstname'] ?? '');
-$birthdate = $_POST['birthdate'] ?? '';
-$phone     = trim($_POST['phone'] ?? '');
-$mail      = trim($_POST['mail'] ?? '');
+$lastname  = htmlspecialchars(trim($_POST['lastname'] ?? ''));
+$firstname = htmlspecialchars(trim($_POST['firstname'] ?? ''));
+$birthdate = htmlspecialchars($_POST['birthdate'] ?? '');
+$phone     = htmlspecialchars(trim($_POST['phone'] ?? ''));
+$mail      = htmlspecialchars(trim($_POST['mail'] ?? ''));
 
 // Champs obligatoires : nom, prénom, date de naissance, email
 if ($lastname === '' || $firstname === '' || $birthdate === '' || $mail === '') {
@@ -23,6 +22,8 @@ if (!filter_var($mail, FILTER_VALIDATE_EMAIL)) {
     header('Location: ../public/ajout-patient.php?erreur=mail');
     exit;
 }
+
+require __DIR__ . '/../utils/db.connect.php';
 
 $stmt = $pdo->prepare(
     "INSERT INTO patients (lastname, firstname, birthdate, phone, mail)

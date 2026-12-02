@@ -11,7 +11,7 @@ $params = [];
 
 if ($q !== '') {
     $where  = "WHERE lastname LIKE ? OR firstname LIKE ?";
-    $like   = '%' . $q . '%';
+    $like   = "%$q%";
     $params = [$like, $like];
 }
 

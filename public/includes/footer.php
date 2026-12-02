@@ -3,7 +3,7 @@
   <footer class="bg-white border-t border-slate-100 mt-10">
     <div class="max-w-5xl mx-auto px-4 py-6 text-sm text-slate-500
                 flex flex-col sm:flex-row justify-between gap-2">
-      <span>© <?= date('Y') ?> Hôpital — Gestion des patients et des rendez-vous</span>
+      <span>© <?= date('Y') ?> Hospital — Gestion des patients et des rendez-vous</span>
       <span>PHP · MySQL · Tailwind CSS</span>
     </div>
   </footer>
