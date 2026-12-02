@@ -35,7 +35,6 @@ HOPITAL/
 ├── process/             Traitement des formulaires (INSERT, UPDATE…)
 ├── public/              Pages accessibles (interface utilisateur)
 ├── utils/               Configuration et connexion à la base
-├── tailwind.config.js
 ├── .gitignore
 └── README.md
 ```
