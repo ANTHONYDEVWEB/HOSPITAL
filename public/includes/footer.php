@@ -7,6 +7,19 @@
       <span>PHP · MySQL · Tailwind CSS</span>
     </div>
   </footer>
+  <script>
+    (function () {
+      const btn  = document.getElementById('menu-btn');
+      const menu = document.getElementById('menu-mobile');
+      if (!btn || !menu) return;
 
+      btn.addEventListener('click', function () {
+        const ouvert = !menu.classList.contains('hidden');
+        menu.classList.toggle('hidden');
+        btn.setAttribute('aria-expanded', String(!ouvert));
+      });
+    })();
+  </script>
+</body>
 </body>
 </html>
