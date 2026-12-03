@@ -108,7 +108,7 @@ require __DIR__ . '/includes/header.php';
 
   <!-- Pagination -->
   <?php if ($nbPages > 1): ?>
-  <div class="flex items-center justify-center gap-2 mt-6">
+  <div class="flex flex-wrap items-center justify-center gap-2 mt-6">
     <?php if ($page > 1): ?>
       <a href="liste-patients.php?q=<?= urlencode($q) ?>&page=<?= $page - 1 ?>"
          class="btn-secondary">← Précédent</a>
