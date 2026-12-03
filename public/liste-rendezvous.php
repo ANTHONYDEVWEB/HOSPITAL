@@ -32,7 +32,7 @@ require __DIR__ . '/includes/header.php';
       <h1 class="text-2xl font-bold">Rendez-vous</h1>
       <p class="text-sm text-slate-500 mt-1"><?= $total ?> rendez-vous au total</p>
     </div>
-    <a href="ajout-rendezvous.php" class="btn-primary">+ Nouveau</a>
+    <a href="ajout-patient-rendez-vous.php" class="btn-secondary ml-2">Patient + RDV</a>
   </div>
 
   <?php if (isset($_GET['ok'])): ?>

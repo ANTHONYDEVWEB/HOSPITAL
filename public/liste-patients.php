@@ -3,7 +3,9 @@ require __DIR__ . '/../utils/db.connect.php';
 
 $q    = trim($_GET['q'] ?? '');
 $page = max(1, (int) ($_GET['page'] ?? 1));
-$parPage = 5;
+
+// Nombre de patients affichés par page de la pagination
+$parPage = 8;
 $offset  = ($page - 1) * $parPage;
 
 $where  = '';
