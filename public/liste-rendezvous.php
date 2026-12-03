@@ -1,12 +1,26 @@
 <?php
 require __DIR__ . '/../utils/db.connect.php';
 
-$rdv = $pdo->query(
-    "SELECT a.id, a.datehour, p.lastname, p.firstname
-     FROM appointments a
-     JOIN patients p ON p.id = a.patient_id
-     ORDER BY a.datehour"
-)->fetchAll();
+$page    = max(1, (int) ($_GET['page'] ?? 1));
+$parPage = 10;
+
+// Nombre total de rendez-vous (pour calculer le nombre de pages)
+$total   = (int) $pdo->query("SELECT COUNT(*) FROM appointments")->fetchColumn();
+$nbPages = max(1, (int) ceil($total / $parPage));
+if ($page > $nbPages) {
+    $page = $nbPages;
+}
+$offset = ($page - 1) * $parPage;
+
+// Les rendez-vous de la page courante, avec le nom du patient (jointure)
+// Ordre chronologique. Pour afficher d'abord les rendez-vous a venir, utiliser :
+// ORDER BY (a.datehour >= NOW()) DESC, a.datehour
+$sql = "SELECT a.id, a.datehour, p.lastname, p.firstname
+        FROM appointments a
+        JOIN patients p ON p.id = a.patient_id
+        ORDER BY (a.datehour >= NOW()) DESC, a.datehour
+        LIMIT $parPage OFFSET $offset";
+$rdv = $pdo->query($sql)->fetchAll();
 
 $title = 'Rendez-vous';
 require __DIR__ . '/includes/header.php';
@@ -14,7 +28,10 @@ require __DIR__ . '/includes/header.php';
 
 <div class="max-w-4xl mx-auto p-4 md:p-8">
   <div class="flex items-center justify-between mb-6">
-    <h1 class="text-2xl font-bold">Rendez-vous</h1>
+    <div>
+      <h1 class="text-2xl font-bold">Rendez-vous</h1>
+      <p class="text-sm text-slate-500 mt-1"><?= $total ?> rendez-vous au total</p>
+    </div>
     <a href="ajout-rendezvous.php" class="btn-primary">+ Nouveau</a>
   </div>
 
@@ -65,6 +82,23 @@ require __DIR__ . '/includes/header.php';
       </tbody>
     </table>
   </div>
+
+  <!-- Pagination -->
+  <?php if ($nbPages > 1): ?>
+  <div class="flex items-center justify-center gap-2 mt-6">
+    <?php if ($page > 1): ?>
+      <a href="liste-rendezvous.php?page=<?= $page - 1 ?>"
+         class="btn-secondary">← Précédent</a>
+    <?php endif; ?>
+
+    <span class="text-sm text-slate-500">Page <?= $page ?> / <?= $nbPages ?></span>
+
+    <?php if ($page < $nbPages): ?>
+      <a href="liste-rendezvous.php?page=<?= $page + 1 ?>"
+         class="btn-secondary">Suivant →</a>
+    <?php endif; ?>
+  </div>
+  <?php endif; ?>
 </div>
 
 <?php require __DIR__ . '/includes/footer.php'; ?>
