@@ -8,6 +8,32 @@ $title = $title ?? 'Hospital';
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><?= htmlspecialchars($title) ?> — Hospital</title>
   <link rel="stylesheet" href="../assets/styles/style.css">
+    <!-- Tom Select : liste deroulante avec recherche -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tom-select@2/dist/css/tom-select.css">
+  <style>
+    /* accorde Tom Select au style du site */
+    .ts-wrapper .ts-control {
+      border: 1px solid #e2e8f0;
+      border-radius: 0.5rem;
+      padding: 0.5rem 0.75rem;
+      min-height: 46px;
+      box-shadow: none;
+    }
+    .ts-wrapper.focus .ts-control {
+      border-color: #0f766e;
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, .15);
+    }
+    .ts-dropdown {
+      border-radius: 0.5rem;
+      border-color: #e2e8f0;
+      margin-top: 4px;
+    }
+    .ts-dropdown .option.active,
+    .ts-dropdown .option:hover {
+      background: #f0fdfa;
+      color: #0f766e;
+    }
+  </style>
   <style>
     /* Menu responsive*/
 

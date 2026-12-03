@@ -36,13 +36,13 @@ require __DIR__ . '/includes/header.php';
     </div>
   <?php endif; ?>
 
-  <!-- Modification (exercice 8) -->
   <form action="../process/modifier-rendezvous.php" method="post" class="card space-y-4">
     <input type="hidden" name="id" value="<?= $rdv['id'] ?>">
 
     <div>
-      <label class="label">Patient *</label>
-      <select name="patient_id" class="input" required>
+      <label class="label" for="patient_id">Patient *</label>
+      <select id="patient_id" name="patient_id" required>
+        <option value=""></option>
         <?php foreach ($patients as $p): ?>
           <option value="<?= $p['id'] ?>"
             <?= $p['id'] == $rdv['patient_id'] ? 'selected' : '' ?>>
@@ -50,16 +50,31 @@ require __DIR__ . '/includes/header.php';
           </option>
         <?php endforeach; ?>
       </select>
+      <p class="text-xs text-slate-500 mt-1">Tapez un nom pour filtrer la liste.</p>
     </div>
 
     <div>
-      <label class="label">Date et heure *</label>
-      <input type="datetime-local" name="datehour" class="input" required
+      <label class="label" for="datehour">Date et heure *</label>
+      <input type="datetime-local" id="datehour" name="datehour" class="input" required
              value="<?= date('Y-m-d\TH:i', strtotime($rdv['datehour'])) ?>">
     </div>
 
     <button type="submit" class="btn-primary w-full">Enregistrer les modifications</button>
   </form>
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/tom-select@2/dist/js/tom-select.complete.min.js"></script>
+<script>
+  new TomSelect('#patient_id', {
+    maxOptions: 100,
+    placeholder: 'Rechercher un patient…',
+    sortField: { field: 'text', direction: 'asc' },
+    render: {
+      no_results: function () {
+        return '<div class="p-3 text-sm text-slate-500">Aucun patient trouvé</div>';
+      }
+    }
+  });
+</script>
 
 <?php require __DIR__ . '/includes/footer.php'; ?>
