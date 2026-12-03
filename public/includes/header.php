@@ -9,7 +9,7 @@ $title = $title ?? 'Hospital';
   <title><?= htmlspecialchars($title) ?> — Hospital</title>
   <link rel="stylesheet" href="../assets/styles/style.css">
   <style>
-    /* Menu responsive : regles ecrites a la main, independantes du CSS genere */
+    /* Menu responsive*/
 
     .nav-desktop { display: none; }        /* cache en mobile */
     #menu-btn    { display: inline-flex; } /* burger visible en mobile */
@@ -27,7 +27,7 @@ $title = $title ?? 'Hospital';
       padding: 0;
       border: 0;
       border-radius: 12px;
-      background: #0f766e;                 /* meme vert que le logo (teal-700) */
+      background: #0f766e;              
       color: #ffffff;
       cursor: pointer;
     }
