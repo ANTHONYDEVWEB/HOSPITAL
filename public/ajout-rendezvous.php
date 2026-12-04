@@ -2,7 +2,7 @@
 require __DIR__ . '/../utils/db.connect.php';
 
 $patients = $pdo->query(
-    "SELECT id, lastname, firstname FROM patients ORDER BY lastname, firstname"
+  "SELECT id, lastname, firstname FROM patients ORDER BY lastname, firstname"
 )->fetchAll();
 
 $title = 'Nouveau rendez-vous';
@@ -26,9 +26,9 @@ require __DIR__ . '/includes/header.php';
   <?php else: ?>
     <form action="../process/ajout-rendezvous.php" method="post" class="card space-y-4">
       <div>
-        <label class="label">Patient *</label>
-        <select name="patient_id" class="input" required>
-          <option value="">— Choisir —</option>
+        <label id="patient" class="label">Patient *</label>
+        <select for="patient" id="patient_id" name="patient_id"  required>
+          <option value=""></option>
           <?php foreach ($patients as $p): ?>
             <option value="<?= $p['id'] ?>">
               <?= htmlspecialchars($p['lastname'] . ' ' . $p['firstname']) ?>
@@ -44,5 +44,18 @@ require __DIR__ . '/includes/header.php';
     </form>
   <?php endif; ?>
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/tom-select@2/dist/js/tom-select.complete.min.js"></script>
+<script>
+  new TomSelect('#patient_id', {
+    maxOptions: 100,
+    allowEmptyOption: true,
+    placeholder: 'Rechercher un patient…',
+    sortField: {
+      field: 'text',
+      direction: 'asc'
+    }
+  });
+</script>
 
 <?php require __DIR__ . '/includes/footer.php'; ?>
