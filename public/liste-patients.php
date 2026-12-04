@@ -40,10 +40,12 @@ $title = 'Patients';
 require __DIR__ . '/includes/header.php';
 ?>
 
-<div class="max-w-4xl mx-auto p-4 md:p-8">
-  <div class="flex items-center justify-between mb-6">
+  <div class="flex items-center justify-between gap-2 mb-6">
     <h1 class="text-2xl font-bold">Patients</h1>
-    <a href="ajout-patient.php" class="btn-primary">+ Ajouter</a>
+    <div class="flex flex-wrap justify-end gap-2">
+      <a href="ajout-patient.php" class="btn-primary">+ Ajouter</a>
+      <a href="ajout-patient-rendez-vous.php" class="btn-secondary">Patient + RDV</a>
+    </div>
   </div>
 
   <?php if (isset($_GET['ok'])): ?>

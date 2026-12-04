@@ -60,16 +60,5 @@ require __DIR__ . '/includes/header.php';
     <p class="text-sm text-slate-500 mt-1">Une interface légère, sans superflu.</p>
   </div>
 </section>
-<section class="max-w-5xl mx-auto px-4 pb-14">
-  <div class="card flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-    <div>
-      <h2 class="font-semibold text-lg">Patient + rendez-vous en une seule fois</h2>
-      <p class="text-sm text-slate-500 mt-1">
-        Créer le dossier du patient et planifier son rendez-vous simultanément.
-      </p>
-    </div>
-    <a href="ajout-patient-rendez-vous.php" class="btn-primary">Enregistrer les deux</a>
-  </div>
-</section>
 
 <?php require __DIR__ . '/includes/footer.php'; ?>
